@@ -3,7 +3,7 @@
  * Deploy as Web App: Execute as "Me", Access "Anyone"
  */
 
-const SHEET_ID = "https://docs.google.com/spreadsheets/d/17LB_C_YEdA4Ue96d30Hp9AiwfpeikDpAp0UMWtvMQl4/edit?gid=0#gid=0"; // From the Google Sheet URL
+const SHEET_ID = ""17LB_C_YEdA4Ue96d30Hp9AiwfpeikDpAp0UMWtvMQl4""; // From the Google Sheet URL
 const SLOTS_SHEET = "Slots";
 const BOOKINGS_SHEET = "Bookings";
 
