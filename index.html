@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kendall Kenisky | Home Organizing & Refresh Services</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Home Organizing & Refresh Services</h1>
+      <p class="tagline">A fresh perspective for your home.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="intro-text">
+        <h2>Meet Your Home Refresh Helper</h2>
+        <p>Hello! My name is Kendall Kenisky. I'm currently a college student pursuing my passion for interior design. I love organizing, rearranging, and finding creative ways to make a space feel fresh and functional. I'm excited to gain hands-on experience while helping others make the most of their homes!</p>
+        <p><strong>Services offered:</strong> Home organizing • Decluttering • Furniture rearranging • Room refreshing • Styling & decorating</p>
+        <p class="rate">Affordable hourly rates — <strong>$20 / hour</strong></p>
+      </div>
+      <img src="kendall_portrait.jpg" alt="Kendall Kenisky" class="portrait">
+    </section>
+
+    <section class="booking-section">
+      <h2>Book an Appointment</h2>
+      <p>Select an available date and time below. I'll confirm your booking shortly.</p>
+      
+      <div id="slots-container">
+        <p class="loading">Loading available times...</p>
+      </div>
+
+      <div id="booking-form" class="hidden">
+        <h3>Complete Your Booking</h3>
+        <form id="book-form">
+          <input type="hidden" id="selected-slot">
+          <label>Name<br><input type="text" id="name" required></label>
+          <label>Email<br><input type="email" id="email" required></label>
+          <label>Phone<br><input type="tel" id="phone" required></label>
+          <label>Notes (optional)<br><textarea id="notes" rows="3"></textarea></label>
+          <button type="submit" class="btn">Confirm Booking</button>
+          <button type="button" class="btn secondary" id="cancel-book">Cancel</button>
+        </form>
+      </div>
+
+      <div id="confirmation" class="hidden success">
+        <h3>Booking Request Sent!</h3>
+        <p>Thank you! Kendall will review and confirm your appointment. You'll receive a confirmation soon.</p>
+        <button class="btn" onclick="location.reload()">Book Another</button>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Questions?</h2>
+      <p>Call or text: <strong>(830) 992-7083</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Home Organizing & Refresh Services • Kendall Kenisky</p>
+      <p><a href="admin.html">Admin Login</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin • Kendall Booking Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-login { max-width: 400px; margin: 2rem auto; }
+    .slot-manager, .bookings-list { margin: 1.5rem 0; }
+    .slot-item, .booking-item { background: white; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .danger { background: #c44; color: white; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Manage available dates & view bookings (Google Sheets backend)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="login-section" class="admin-login">
+      <h2>Admin Login</h2>
+      <p>Password: change it in this file if desired.</p>
+      <input type="password" id="password" placeholder="Password">
+      <button class="btn" id="login-btn">Login</button>
+      <p id="login-error" class="error hidden">Incorrect password</p>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <p><a href="index.html">← Back to public site</a> | <button class="btn secondary" id="logout">Logout</button></p>
+
+      <div class="slot-manager">
+        <h2>Add Available Time Slot</h2>
+        <label>Date <input type="date" id="slot-date"></label>
+        <label>Time <input type="time" id="slot-time"></label>
+        <button class="btn" id="add-slot">Add Slot</button>
+        <div id="slots-list"></div>
+      </div>
+
+      <div class="bookings-list">
+        <h2>Bookings</h2>
+        <div id="bookings"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const ADMIN_PASSWORD = "kendall2026";
+
+    document.getElementById("login-btn").onclick = () => {
+      if (document.getElementById("password").value === ADMIN_PASSWORD) {
+        document.getElementById("login-section").classList.add("hidden");
+        document.getElementById("admin-panel").classList.remove("hidden");
+        loadAdmin();
+      } else {
+        document.getElementById("login-error").classList.remove("hidden");
+      }
+    };
+
+    document.getElementById("logout").onclick = () => location.reload();
+
+    async function loadAdmin() {
+      await renderSlots();
+      await renderBookings();
+    }
+
+    async function renderSlots() {
+      const container = document.getElementById("slots-list");
+      container.innerHTML = "<p>Loading...</p>";
+      try {
+        // For admin we show all slots (including booked) by getting bookings too
+        const slots = await apiGet("getSlots"); // available only; for full list you can enhance
+        const bookings = await apiGet("getBookings");
+        const bookedIds = new Set(bookings.map(b => b.slotId));
+        
+        // Simple approach: show available + note that booked ones are hidden
+        container.innerHTML = slots.length ? "" : "<p>No open slots. Add some above.</p>";
+        slots.forEach(slot => {
+          const div = document.createElement("div");
+          div.className = "slot-item";
+          div.innerHTML = `<span>${slot.date} at ${slot.time}</span> <button class="btn danger" data-id="${slot.id}">Remove</button>`;
+          container.appendChild(div);
+        });
+        container.querySelectorAll("button").forEach(btn => {
+          btn.onclick = async () => {
+            await apiPost({ action: "removeSlot", id: btn.dataset.id });
+            renderSlots();
+          };
+        });
+      } catch (e) {
+        container.innerHTML = "<p>Error loading slots.</p>";
+      }
+    }
+
+    document.getElementById("add-slot").onclick = async () => {
+      const date = document.getElementById("slot-date").value;
+      const time = document.getElementById("slot-time").value;
+      if (!date || !time) return alert("Please select date and time");
+      await apiPost({ action: "addSlot", date, time });
+      document.getElementById("slot-date").value = "";
+      document.getElementById("slot-time").value = "";
+      renderSlots();
+    };
+
+    async function renderBookings() {
+      const container = document.getElementById("bookings");
+      container.innerHTML = "<p>Loading...</p>";
+      try {
+        const bookings = await apiGet("getBookings");
+        container.innerHTML = bookings.length ? "" : "<p>No bookings yet.</p>";
+        bookings.forEach(b => {
+          const div = document.createElement("div");
+          div.className = "booking-item";
+          div.innerHTML = `
+            <div>
+              <strong>${b.name}</strong> — ${b.date} at ${b.time}<br>
+              ${b.email} • ${b.phone}<br>
+              <small>${b.notes || "No notes"}</small>
+            </div>
+            <button class="btn danger" data-id="${b.id}">Remove</button>
+          `;
+          container.appendChild(div);
+        });
+        container.querySelectorAll("button").forEach(btn => {
+          btn.onclick = async () => {
+            await apiPost({ action: "removeBooking", id: btn.dataset.id });
+            renderBookings();
+            renderSlots();
+          };
+        });
+      } catch (e) {
+        container.innerHTML = "<p>Error loading bookings.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
