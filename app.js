@@ -1,6 +1,6 @@
 // Google Sheets + Apps Script version
 // Replace this with your deployed Apps Script web app URL
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfnG4qEX1rU4qXViB6yqQsu4m1VS5brPUsXty7sS3O22gm3n-o0pZdXxSjljc5gb7lhA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzhWjHFO0gsO1ImhGjUttBBaQPRpkgbLesIzbUN8UblgoWzDm8EMj82sfNTXQNx4f2RA/exec";
 
 async function apiGet(action) {
   const res = await fetch(`${APPS_SCRIPT_URL}?action=${action}`);
