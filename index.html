@@ -3,65 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kendall Kenisky | Home Organizing & Refresh Services</title>
+  <title>Curated by Kendall | In-home organizing and home refresh</title>
+  <meta name="description" content="In-home organizing and home refresh. Your home, set up to work for you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Homemade+Apple&family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="header">
-    <div class="container">
-      <h1>Home Organizing & Refresh Services</h1>
-      <p class="tagline">A fresh perspective for your home.</p>
+<body class="landing">
+  <a class="skip-link" href="#booking">Skip to booking</a>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="#top">Curated by Kendall</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#what-i-do">What I do</a>
+        <a href="#how-it-works">How a visit works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-nav" href="#booking">Book a home visit</a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="intro">
-      <div class="intro-text">
-        <h2>Meet Your Home Refresh Helper</h2>
-        <p>Hello! My name is Kendall Kenisky. I'm currently a college student pursuing my passion for interior design. I love organizing, rearranging, and finding creative ways to make a space feel fresh and functional. I'm excited to gain hands-on experience while helping others make the most of their homes!</p>
-        <p><strong>Services offered:</strong> Home organizing • Decluttering • Furniture rearranging • Room refreshing • Styling & decorating</p>
-        <p class="rate">Affordable hourly rates — <strong>$20 / hour</strong></p>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="brand-mark">Curated by Kendall</p>
+        <p class="eyebrow eyebrow-light">In-home organizing and home refresh</p>
+        <h1 id="hero-heading">Your home, set up<br>to work for you.</h1>
+        <p class="hero-lead">I come to you and sort, move and style your space until it feels easier to live in.</p>
+        <a class="btn btn-light" href="#booking">Book a home visit</a>
       </div>
-      <img src="kendall_portrait.jpg" alt="Kendall Kenisky" class="portrait">
+      <div class="hero-art" role="img" aria-label="Decorative floral pattern"></div>
     </section>
 
-    <section class="booking-section">
-      <h2>Book an Appointment</h2>
-      <p>Select an available date and time below. I'll confirm your booking shortly.</p>
-      
-      <div id="slots-container">
-        <p class="loading">Loading available times...</p>
-      </div>
-
-      <div id="booking-form" class="hidden">
-        <h3>Complete Your Booking</h3>
-        <form id="book-form">
-          <input type="hidden" id="selected-slot">
-          <label>Name<br><input type="text" id="name" required></label>
-          <label>Email<br><input type="email" id="email" required></label>
-          <label>Phone<br><input type="tel" id="phone" required></label>
-          <label>Notes (optional)<br><textarea id="notes" rows="3"></textarea></label>
-          <button type="submit" class="btn">Confirm Booking</button>
-          <button type="button" class="btn secondary" id="cancel-book">Cancel</button>
-        </form>
-      </div>
-
-      <div id="confirmation" class="hidden success">
-        <h3>Booking Request Sent!</h3>
-        <p>Thank you! Kendall will review and confirm your appointment. You'll receive a confirmation soon.</p>
-        <button class="btn" onclick="location.reload()">Book Another</button>
+    <section class="services" id="what-i-do" aria-labelledby="services-heading">
+      <div class="wrap services-grid">
+        <figure class="quote-card">
+          <img src="assets/quote-clipboard.png" alt="">
+          <blockquote>Make your house feel like home.</blockquote>
+        </figure>
+        <div class="services-copy">
+          <p class="eyebrow">What I do</p>
+          <h2 id="services-heading">Two ways to make your home feel better.</h2>
+          <ul class="service-list">
+            <li>
+              <h3>Room-by-room organizing</h3>
+              <p>Closets, kitchens, garages and drawers, sorted so things have a home.</p>
+            </li>
+            <li>
+              <h3>Furniture rearranging</h3>
+              <p>A better layout for flow, light and the way you actually use the room.</p>
+            </li>
+            <li>
+              <h3>Add-a-piece styling</h3>
+              <p>A shelf, a mirror, a lamp, or a rug that finishes a space.</p>
+            </li>
+            <li>
+              <h3>Seasonal resets</h3>
+              <p>A fresh start for your home each season or after a big change.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="contact">
-      <h2>Questions?</h2>
-      <p>Call or text: <strong>(830) 992-7083</strong></p>
+    <section class="visit" id="how-it-works" aria-labelledby="visit-heading">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-light">How a visit works</p>
+        <h2 id="visit-heading">You stay home. I do the heavy lifting.</h2>
+        <div class="visit-grid">
+          <article>
+            <h3>We talk</h3>
+            <p>A short walk-through of your space and what bothers you about it.</p>
+          </article>
+          <article>
+            <h3>We plan</h3>
+            <p>A simple plan and a clear quote before anything gets moved.</p>
+          </article>
+          <article>
+            <h3>We refresh</h3>
+            <p>I bring the hands and the eye, and leave the room tidy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+      <div class="wrap booking-wrap">
+        <p class="eyebrow">Book a home visit</p>
+        <h2 id="booking-heading">Choose a time that works for you.</h2>
+        <p class="booking-lead">Select an available date and time below. I’ll confirm your booking shortly.</p>
+
+        <div id="slots-container">
+          <p class="loading">Loading available times...</p>
+        </div>
+
+        <div id="booking-form" class="hidden">
+          <h3>Complete Your Booking</h3>
+          <form id="book-form">
+            <input type="hidden" id="selected-slot">
+            <label>Name<br><input type="text" id="name" required></label>
+            <label>Email<br><input type="email" id="email" required></label>
+            <label>Phone<br><input type="tel" id="phone" required></label>
+            <label>Notes (optional)<br><textarea id="notes" rows="3"></textarea></label>
+            <button type="submit" class="btn">Confirm Booking</button>
+            <button type="button" class="btn secondary" id="cancel-book">Cancel</button>
+          </form>
+        </div>
+
+        <div id="confirmation" class="hidden success">
+          <h3>Booking Request Sent!</h3>
+          <p>Thank you! Kendall will review and confirm your appointment. You’ll receive a confirmation soon.</p>
+          <button class="btn" onclick="location.reload()">Book Another</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-heading">Ready for a refresh?</h2>
+          <p>Tell me about your space and I will get back to you with a plan.</p>
+          <ul class="contact-list">
+            <li><a href="tel:8309927083">830-992-7083</a></li>
+            <li><a href="mailto:Kendall.r.k@icloud.com">Kendall.r.k@icloud.com</a></li>
+            <li>Bryan, College Station area</li>
+          </ul>
+          <a class="btn" href="#booking">Book a home visit</a>
+        </div>
+        <figure class="portrait-frame">
+          <img src="assets/kendall-portrait-bw.jpg" alt="Kendall smiling outdoors">
+        </figure>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>Home Organizing & Refresh Services • Kendall Kenisky</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2027 Curated by Kendall</p>
       <p><a href="admin.html">Admin Login</a></p>
     </div>
   </footer>
